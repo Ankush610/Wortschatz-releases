@@ -40,6 +40,8 @@ function render(d) {
     $('tabs').append(b);
   });
   pick(0);
+  $('btn2').href = base + d.apks[0].file;
+  $('issues').href = `https://github.com/${d.releaseRepo}/issues`;
   $('tabs').hidden = d.apks.length < 2;
 
   $('copy').onclick = () => {
@@ -68,14 +70,47 @@ function render(d) {
     $('whatsNew').append(el('h4', 'v' + r.version), ul);
   });
 
+  // "New in" pill from the first What's new entry.
+  const nb = el('b', 'NEW');
+  $('new').append(nb, document.createTextNode(` Version ${d.version} is out`));
+
   d.features.forEach(f => {
-    const card = el('div', null, 'feat');
-    const tpl = $('demo-' + f.demo);
-    if (tpl) card.append(tpl.content.cloneNode(true));
-    const text = el('div', null, 'feat-text');
-    text.append(el('h3', f.title), el('p', f.text));
-    card.append(text);
-    $('features').append(card);
+    const card = el('div', null, 'feat card');
+    const blob = el('div', null, 'blob');
+    blob.style.background = f.color;
+    const img = el('img');
+    img.src = `img/bear/${f.bear}.webp`;
+    img.alt = '';
+    img.loading = 'lazy';
+    // A wide sticker (the barbell bear) fits by its width and looks small: zoom lets it match the others.
+    if (f.zoom) img.style.scale = f.zoom;
+    blob.append(img);
+    card.append(blob, el('h3', f.title), el('p', f.text));
+    if (f.tags) {
+      const tags = el('div', null, 'tags');
+      f.tags.forEach(([t, c]) => { const s = el('span', t); s.style.background = c; tags.append(s); });
+      card.append(tags);
+    }
+    $('features-grid').append(card);
+  });
+
+  d.moods.forEach(m => {
+    const div = el('div', null, 'mood');
+    const img = el('img');
+    img.src = `img/icon/${m.icon}.webp`;
+    img.alt = '';
+    div.append(img, document.createTextNode(m.time));
+    $('moods').append(div);
+  });
+  d.reminders.forEach(r => {
+    const n = el('div', null, 'note');
+    const t = el('div');
+    t.append(el('small', r.time), el('b', r.title), document.createTextNode(r.text));
+    const img = el('img');
+    img.src = `img/bear/${r.img}.webp`;
+    img.alt = '';
+    n.append(t, img);
+    $('reminders').append(n);
   });
 
   d.install.forEach(t => $('install').append(el('li', t)));

@@ -1,143 +1,209 @@
-/* Page layout and components. Demo animations are in demos.css. */
-/* Colours and shapes from the app: THEMES.light in app/src/store/model.ts and
-   "Soft shapes" in docs/design-choices.md (rounded, no outlines, depth from
-   tone and a soft shadow). Light only. */
+/* The app's look (docs/look-and-feel.md in the app repo): THEMES.light and the
+   brights from app/src/store/model.ts, flat cards in a 2px rim, bright fills
+   with black text, Archivo everywhere. Light only.
+   Layout: one 1080px column (.wrap), sections spaced by --sec, phone layout below 760px. */
 :root {
-  --bg: #f3f2f2;
-  --card: #ffffff;
-  --surface: #eae9e9;
-  --n200: #eae7e7;
-  --rule: #d7d3d3;
-  --ink: #000000;
-  --sub: #605d5d;
+  --ink: #1C1B19;
+  --ground: #F7F6F3;
+  --card: #FFFFFF;
+  --surface: #EFEDE8;
+  --rule: #E2DFD8;
+  --n400: #bab6b6;
+  --sub: #6B6862;
   --amber: #FFD23F;
-  --red: #FF6B6B;
-  --blue: #74B9FF;
-  --green: #88D498;
-  --lavender: #B8A9FA;
-  --orange: #FFA552;
   --purple: #A388EE;
-  --hair: 1px solid var(--n200);
-  --shadow: 0 1px 2px rgba(20,10,10,.05), 0 6px 20px rgba(20,10,10,.06);
-  /* The darker bottom edge that makes a bright fill read as a key. */
-  --press: inset 0 -3px 0 rgba(0,0,0,.1);
+  --purple-tint: #DFD5F9;
+  --plus: #1CB0F5;
+  --rim: 2px solid var(--rule);
+  /* The darker band under a bright button, like the app's Continue. */
+  --edge: inset 0 -4px 0 rgba(0,0,0,.12);
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --gut: 32px;
+  --sec: 72px;
   color-scheme: light;
 }
+@media (max-width: 760px) { :root { --gut: 16px; --sec: 48px; } }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
+  margin: 0; background: var(--ground); color: var(--ink);
   font: 16px/1.55 'Archivo', system-ui, sans-serif;
+  overflow-x: hidden;
 }
-.frame { --gut: 32px; max-width: 880px; min-height: 100vh; margin: 0 auto; }
-@media (max-width: 600px) { .frame { --gut: 16px; } }
-/* Wide screens: render at 125% so the page fills the window like browser
-   zoom 125% does. min-height undoes zoom's scaling of 100vh. */
-@media (min-width: 1200px) { .frame { zoom: 1.25; min-height: 80vh; } }
+img { display: block; max-width: 100%; }
 a { color: inherit; }
-h1, h2, h3 { margin: 0; line-height: 1.15; }
-section { padding: 36px var(--gut); }
-h2 { font-size: 22px; font-weight: 800; margin-bottom: 16px; }
+h1, h2, h3 { margin: 0; line-height: 1.12; letter-spacing: -0.02em; }
+h2 { font-size: clamp(26px, 4vw, 34px); font-weight: 800; }
 p { margin: 0; }
 .sub { color: var(--sub); }
-/* The app's card: white on the ground, hairline, soft shadow. */
-.dl, .feat, .group {
-  background: var(--card); border: var(--hair); border-radius: 22px; box-shadow: var(--shadow);
-}
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: var(--gut); padding-right: var(--gut); }
+section { padding-top: calc(var(--sec) / 2); padding-bottom: calc(var(--sec) / 2); }
+.card { background: var(--card); border: var(--rim); border-radius: 24px; }
+/* Section heading: centred title with one line under it. */
+.head { text-align: center; margin-bottom: 28px; }
+.head p { margin-top: 8px; font-size: 17px; }
 
-/* Header */
-header { display: flex; align-items: center; justify-content: space-between; padding: 18px var(--gut); }
-.logo {
-  font-weight: 800; font-size: 20px; text-decoration: none; letter-spacing: -0.02em;
-  background: var(--amber); border-radius: 14px; box-shadow: var(--press), 0 4px 14px rgba(255,210,63,.35);
-  padding: 6px 14px 8px;
-}
-nav { display: flex; gap: 6px; font-weight: 600; font-size: 15px; }
-nav a { text-decoration: none; padding: 6px 14px; border-radius: 999px; transition: background .15s; }
+/* Header: sticks to the top with a frosted ground. */
+.top { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--ground) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; letter-spacing: -0.02em; }
+.logo img { width: 34px; height: 34px; border-radius: 10px; }
+nav { display: flex; align-items: center; gap: 2px; font-weight: 700; font-size: 15px; }
+nav a { text-decoration: none; padding: 7px 14px; border-radius: 999px; transition: background .15s; }
 nav a:hover { background: var(--surface); }
+nav .nav-dl { background: var(--ink); color: var(--ground); margin-left: 6px; }
+nav .nav-dl:hover { background: var(--ink); opacity: .85; }
+@media (max-width: 760px) { nav a:not(.nav-dl) { display: none; } }
 
-/* Hero */
-.hero { padding: 36px var(--gut) 36px; }
-.hero h1 { font-size: clamp(32px, 7vw, 48px); font-weight: 800; letter-spacing: -0.02em; }
-.hero > p { margin-top: 12px; font-size: 18px; max-width: 560px; }
-.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.pills span { background: var(--surface); border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 700; }
+/* 1. Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-top: 40px; }
+.new {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px;
+  background: var(--purple-tint); border-radius: 999px; padding: 5px 14px 5px 6px; font-size: 14px; font-weight: 700;
+}
+.new b { background: var(--purple); border-radius: 999px; padding: 1px 9px; font-size: 12px; letter-spacing: .04em; }
+.hero h1 { font-size: clamp(40px, 6vw, 62px); font-weight: 800; }
+.intro { margin-top: 16px; font-size: 19px; max-width: 480px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.pills span { background: var(--surface); border-radius: 999px; padding: 5px 13px; font-size: 14px; font-weight: 700; }
 
 /* Download card */
-.dl { margin-top: 28px; padding: 16px; }
-/* The app's segmented control: a white block on a grey track (rounded, not a pill: labels can wrap on phones). */
-.tabs { display: flex; gap: 4px; padding: 4px; margin-bottom: 16px; background: var(--surface); border-radius: 16px; }
+.dl { margin-top: 28px; padding: 18px; max-width: 480px; }
+/* The app's segmented control (shown only with more than one APK). */
+.tabs { display: flex; gap: 4px; padding: 4px; margin-bottom: 14px; background: var(--surface); border-radius: 16px; }
 .tabs button {
-  flex: 1; font: inherit; font-weight: 700; font-size: 15px; padding: 9px 10px;
-  background: none; border: 0; border-radius: 12px; cursor: pointer; color: var(--sub); line-height: 1.3;
-  transition: background .2s, color .2s, box-shadow .2s;
+  flex: 1; font: inherit; font-weight: 700; font-size: 14px; padding: 9px 8px;
+  background: none; border: 0; border-radius: 12px; cursor: pointer; color: var(--sub); line-height: 1.25;
 }
 .tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(20,10,10,.12); }
-.dl-body { padding: 0 4px 4px; }
 .btn {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px;
-  background: var(--green); border-radius: 16px; box-shadow: var(--press);
-  padding: 15px 18px 17px; font-weight: 800; font-size: 18px; text-decoration: none;
-  transition: translate .08s, filter .15s;
+  background: var(--amber); border-radius: 16px; box-shadow: var(--edge);
+  padding: 15px 18px 19px; font-weight: 800; font-size: 18px; text-decoration: none;
+  transition: translate .08s, box-shadow .08s;
 }
-.btn:hover { filter: brightness(1.04); }
-.btn:active { translate: 0 2px; }
+.btn:active { translate: 0 3px; box-shadow: inset 0 -1px 0 rgba(0,0,0,.12); }
 .btn span, .btn small { white-space: nowrap; }
 .btn small { font-weight: 600; font-size: 14px; }
-.meta { margin-top: 14px; font-size: 14px; }
-.meta summary { display: inline; cursor: pointer; font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-.meta ul { margin: 10px 0 0; padding-left: 20px; color: var(--sub); }
-.meta h4 { margin: 12px 0 0; font-size: 14px; color: var(--ink); }
+.meta { margin-top: 12px; font-size: 14px; }
+.meta summary { display: inline; cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.meta ul { margin: 8px 0 0; padding-left: 20px; color: var(--sub); }
+.meta li + li { margin-top: 4px; }
+.meta h4 { margin: 12px 0 0; font-size: 14px; }
 .verify {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-  margin-top: 16px; padding-top: 16px; border-top: var(--hair);
+  margin-top: 14px; padding-top: 14px; border-top: var(--rim);
 }
 .verify > div { flex: 1 1 220px; }
 .verify strong { font-size: 15px; }
 .verify p { font-size: 14px; margin-top: 2px; }
 .copy {
   font: inherit; font-size: 14px; font-weight: 700; background: var(--surface); color: var(--ink);
-  border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; white-space: nowrap;
-  transition: translate .08s, background .2s;
+  border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; white-space: nowrap; transition: background .2s;
 }
-.copy:active { translate: 0 2px; }
-.copy.done { background: var(--green); }
+.copy.done { background: #88D498; }
 /* Only shown when the browser refuses clipboard access. */
 .fallback {
   display: block; margin-top: 12px; padding: 10px 12px; background: var(--surface); border-radius: 14px;
   font: 13px var(--mono); word-break: break-all; user-select: all;
 }
 
-/* Features: one animated mini screen per card */
-.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-.feat { overflow: hidden; }
-/* Two columns from 680px (616px of content). An odd last card sits centred. */
-@media (min-width: 680px) {
-  .feat:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
+/* Hero art: two phones, the bear and two floating chips, laid out in a fixed 460x560 box. */
+.hero-art { position: relative; width: 460px; max-width: 100%; height: 560px; justify-self: center; }
+.phone {
+  position: absolute; width: 250px; aspect-ratio: 375 / 812; overflow: hidden;
+  border: 7px solid var(--ink); border-radius: 38px; background: var(--ground);
+  box-shadow: 0 24px 50px rgba(28,27,25,.18);
 }
-.feat-text { padding: 14px 18px 18px; }
-.feat h3 { font-size: 17px; font-weight: 800; }
-.feat p { margin-top: 4px; font-size: 15px; color: var(--sub); }
+.phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.hero-art .front { right: 40px; top: 0; z-index: 2; }
+.hero-art .back { left: 10px; top: 56px; rotate: -6deg; width: 220px; }
+.hero-bear { position: absolute; z-index: 3; width: 140px; right: -10px; bottom: 0; }
+.float {
+  position: absolute; z-index: 3; display: flex; align-items: center; gap: 6px;
+  background: var(--card); border: var(--rim); border-radius: 999px; padding: 7px 14px;
+  font-weight: 800; font-size: 14px; box-shadow: 0 10px 24px rgba(28,27,25,.1); white-space: nowrap;
+}
+.float b { background: var(--purple); border-radius: 999px; width: 24px; height: 24px; display: grid; place-items: center; font-size: 13px; }
+.float i { font-style: normal; border-radius: 999px; padding: 2px 9px; }
+.f1 { left: 0; top: 360px; animation: drift 5s ease-in-out infinite; }
+.f2 { left: 0; top: 10px; animation: drift 5s ease-in-out -2.5s infinite; }
+@keyframes drift { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 
-/* Install */
-ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 14px; }
-ol.steps li { counter-increment: s; display: flex; gap: 14px; align-items: center; }
+/* Tablet and phone: one column. The art shrinks to a single phone under the text. */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 12px; text-align: center; }
+  .hero-text { display: flex; flex-direction: column; align-items: center; }
+  .intro, .dl { margin-left: auto; margin-right: auto; }
+  .pills { justify-content: center; }
+  .dl { width: 100%; text-align: left; }
+  .hero-art { width: 320px; height: 430px; margin-top: 20px; }
+  .hero-art .back { display: none; }
+  .hero-art .front { width: 200px; left: 50%; right: auto; translate: -50% 0; }
+  .hero-bear { width: 104px; right: -6px; }
+  .f1 { top: 290px; left: -6px; }
+  .f2 { top: 24px; left: -6px; }
+}
+
+/* 3. Features: like Practice's game rows, the bear on a big circle in the card's colour,
+   cut off by its corner. 4 columns, then 2; on phones a compact row with the bear on the right. */
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.feat { position: relative; overflow: hidden; padding: 140px 20px 22px; }
+.feat .blob { position: absolute; top: -44px; right: -44px; width: 172px; height: 172px; border-radius: 50%; }
+.feat .blob img { position: absolute; left: 24px; bottom: 20px; width: 104px; height: 104px; object-fit: contain; }
+.feat h3 { font-size: 18px; font-weight: 800; }
+.feat p { margin-top: 6px; font-size: 15px; color: var(--sub); }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.tags span { border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 700; }
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+  .feat { padding: 18px 118px 18px 18px; min-height: 128px; display: flex; flex-direction: column; justify-content: center; }
+  .feat .blob { top: 50%; right: -40px; translate: 0 -50%; width: 140px; height: 140px; }
+  .feat .blob img { left: 14px; bottom: auto; top: 50%; translate: 0 -50%; width: 78px; height: 78px; }
+  .feat h3 { font-size: 17px; }
+  .feat p { font-size: 14px; }
+}
+
+/* 4. The bear's day */
+.bear-day { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 36px; align-items: center; background: var(--purple-tint); border-color: transparent; }
+.bear-day h2 { margin-bottom: 12px; }
+.moods { display: grid; grid-template-columns: repeat(4, minmax(0, 80px)); gap: 14px; margin-top: 24px; }
+.mood { text-align: center; font-size: 13px; font-weight: 700; }
+.mood img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 22%; margin-bottom: 6px; box-shadow: 0 6px 14px rgba(28,27,25,.15); }
+.notes { display: grid; gap: 10px; }
+.note {
+  display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: 20px; padding: 12px 12px 12px 16px;
+  box-shadow: 0 6px 16px rgba(28,27,25,.08);
+}
+.note div { flex: 1; font-size: 14px; color: var(--sub); }
+.note b { display: block; color: var(--ink); font-size: 15px; }
+.note small { font-weight: 700; color: var(--sub); }
+.note img { width: 58px; height: 58px; object-fit: contain; flex: none; }
+@media (max-width: 860px) {
+  .bear-day { grid-template-columns: 1fr; padding: 22px; gap: 22px; }
+  .moods { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+}
+
+/* 5. Install: three cards in a row, stacked on phones. */
+ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+ol.steps li {
+  counter-increment: s; display: flex; gap: 14px; align-items: center; font-weight: 600;
+  background: var(--card); border: var(--rim); border-radius: 24px; padding: 18px;
+}
 ol.steps li::before {
-  content: counter(s); flex: none; width: 34px; height: 34px; display: grid; place-items: center;
-  background: var(--blue); border-radius: 12px; box-shadow: var(--press); font-weight: 800;
+  content: counter(s); flex: none; width: 44px; height: 44px; display: grid; place-items: center;
+  background: var(--plus); color: #fff; border-radius: 14px; box-shadow: var(--edge); font-weight: 800; font-size: 18px;
 }
+@media (max-width: 760px) { ol.steps { grid-template-columns: 1fr; gap: 10px; } }
 
-/* FAQ and privacy: rows in one rounded card, a hairline between them that
-   starts where the text does, like the app's Words list. */
+/* 6. FAQ: centred heading, answers under it at the full content width.
+   Rows in one card, split by full-width 2px lines like the app's Menu. */
 .group { overflow: hidden; }
-details.fold { position: relative; }
-details.fold + details.fold::before {
-  content: ''; position: absolute; top: 0; left: 18px; right: 0; height: 1px; background: var(--n200);
-}
+#privacy { margin-top: 14px; }
+details.fold + details.fold { border-top: var(--rim); }
 details.fold summary {
-  cursor: pointer; padding: 15px 18px; font-weight: 700; list-style: none;
+  cursor: pointer; padding: 16px 18px; font-weight: 700; list-style: none;
   display: flex; justify-content: space-between; gap: 12px; transition: background .25s;
 }
 details.fold summary::-webkit-details-marker { display: none; }
@@ -150,10 +216,39 @@ details.fold > p, details.fold > ul { padding: 0 18px 16px; margin: 0; }
 details.fold > ul { padding-left: 36px; color: var(--sub); }
 details.fold > ul li + li { margin-top: 6px; }
 
-/* Footer */
-footer { padding: 20px var(--gut) 40px; font-size: 14px; }
-footer .links { display: flex; flex-wrap: wrap; gap: 18px; font-weight: 600; }
-footer .legal { margin-top: 16px; }
+/* 7. Closing call to download: an amber card with the confetti bear. */
+.cta {
+  position: relative; display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center;
+  background: var(--amber); border-radius: 28px; padding: 28px 36px; box-shadow: var(--edge);
+}
+.cta img { width: 120px; }
+.cta h2 { font-size: clamp(24px, 3.4vw, 30px); }
+.cta p { margin-top: 6px; font-size: 16px; }
+.cta .btn { background: var(--ink); color: var(--ground); box-shadow: none; padding: 15px 26px; }
+@media (max-width: 760px) {
+  .cta { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 24px 20px; gap: 14px; }
+  .cta img { width: 100px; }
+  .cta .btn { width: 100%; justify-content: center; }
+}
 
-.error { background: color-mix(in srgb, var(--red) 22%, var(--card)); border-radius: 16px; padding: 12px 16px; margin: 40px var(--gut); font-weight: 700; }
+/* Footer */
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-top: 28px; padding-bottom: 40px; margin-top: calc(var(--sec) / 2); font-size: 14px;
+  background: linear-gradient(var(--rule), var(--rule)) top center / calc(100% - 2 * var(--gut)) 2px no-repeat; }
+footer .logo { font-size: 17px; }
+footer .logo img { width: 28px; height: 28px; border-radius: 8px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 18px; font-weight: 700; }
+footer .legal { flex-basis: 100%; }
+@media (max-width: 760px) { footer { flex-direction: column; text-align: center; } }
+
+.error { background: #FFE6E6; border-radius: 16px; padding: 12px 16px; margin: 40px auto; max-width: 1016px; font-weight: 700; }
+/* Animated bears (js/bears.js): a canvas over each still, shown once its Lottie plays. */
+.lottie { position: absolute; pointer-events: none; opacity: 0; transition: opacity .25s; max-width: none; }
+.lottie.on { opacity: 1; }
+img.under { visibility: hidden; }
+
 [hidden] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .float { animation: none; }
+}

@@ -8,12 +8,12 @@ No account, no ads, no server. Your words stay on your phone.
 
 ## Download
 
-Get the latest version from the [Releases](../../releases/latest) page:
+Get it from the homepage, <https://wortschatz-app.pages.dev>, or the
+[Releases](../../releases/latest) page:
 
 | File | For |
 | --- | --- |
-| `Wortschatz.apk` | Most phones (64-bit) |
-| `Wortschatz-32bit.apk` | Older 32-bit phones |
+| `Wortschatz.apk` | Android phones (64-bit ARM: nearly every phone) |
 | `SHA256SUMS.txt` | Checksums to verify your download |
 
 Needs Android 10 or newer. Android will ask you to allow installing from your
