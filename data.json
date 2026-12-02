@@ -17,14 +17,14 @@
       "label": "Android phones",
       "file": "Wortschatz.apk",
       "size": "55 MB",
-      "sha256": "eb0be495a34a8cebf0475a47016440dc5387f1dbcb675effc930fecdb2b71435"
+      "sha256": "651a28bd80bd19111f8f20cc09fbaee9432268016c903035824bacc0de918985"
     }
   ],
   "whatsNew": [
     {
       "version": "2.1.1",
       "items": [
-        "The bear is the same size in every pose, and every one fits its spot."
+        "The workout bear is a little smaller, the same size as the other bears."
       ]
     },
     {
@@ -61,7 +61,7 @@
       "color": "#A388EE",
       "title": "A few minutes of Daily",
       "text": "A handful of flashcards a day. Each word comes back just before you’d forget it.",
-      "zoom": 1.45
+      "zoom": 1.25
     },
     {
       "bear": "thumbsup",
