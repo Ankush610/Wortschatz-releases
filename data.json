@@ -1,0 +1,129 @@
+{
+  "name": "Wortschatz",
+  "tagline": "German words that stick.",
+  "intro": "Save the German words you meet and practise them a few minutes a day.",
+  "highlights": [
+    "Free",
+    "No ads",
+    "No account",
+    "Works offline"
+  ],
+  "releaseRepo": "Ankush610/Wortschatz-releases",
+  "version": "1.1.1",
+  "released": "2026-11-06",
+  "minAndroid": "Android 10 or newer",
+  "apks": [
+    {
+      "label": "Most phones",
+      "file": "Wortschatz.apk",
+      "size": "28 MB",
+      "sha256": "16f052437f35e0ed50119e50526f4b8a5dae311fc2b4d9cfa9e3a32cb406bc78"
+    },
+    {
+      "label": "Older 32-bit phones",
+      "file": "Wortschatz-32bit.apk",
+      "size": "23 MB",
+      "sha256": "71a117ba12ef8dbdf6251d24f3a4231f519558f1dafbfdeb2e62d066190bbb29"
+    }
+  ],
+  "whatsNew": [
+    {
+      "version": "1.1.1",
+      "items": [
+        "The app tells you when a new version is out. Your words stay when you install it.",
+        "Restoring after a reinstall now brings back your settings and today's Daily too.",
+        "Backups are saved more safely, with a copy for each of the last 7 days you can go back to.",
+        "Quicker start, and the top of the app no longer hides under the front camera."
+      ]
+    },
+    {
+      "version": "1.1",
+      "items": [
+        "A softer, rounder look across every screen, game and popup.",
+        "Faster word picking: tap a group's header to pick all of it, or hold a word to pick everything up to it.",
+        "Play on selected words lets you pick several games to play back to back.",
+        "Daily's Again / Hard / Good / Easy buttons show when the word comes back, like 1d or 9d.",
+        "Flashcards, Type It and Gender Sprint start with any number of words, and free practice has a new Random choice.",
+        "Meet the owl: it keeps time with your day on the Daily card and the app icon, and can remind you when Daily isn't done.",
+        "Dark mode, a short tour for new users, and a new Tricky tab for words you keep missing.",
+        "Your streak now survives a backup restore, plus lots of small fixes."
+      ]
+    }
+  ],
+  "features": [
+    {
+      "demo": "owl",
+      "title": "Meet your study pal",
+      "text": "The owl lives your day with you. Leave Daily late, and it lets you know."
+    },
+    {
+      "demo": "add",
+      "title": "Add your own words",
+      "text": "Type it once. Gender and plural fill in."
+    },
+    {
+      "demo": "games",
+      "title": "Play six games",
+      "text": "Flashcards to Gender Sprint. Pick your mood."
+    },
+    {
+      "demo": "daily",
+      "title": "Daily flashcards",
+      "text": "A few cards a day, timed so you don't forget."
+    },
+    {
+      "demo": "sprint",
+      "title": "Nail der, die, das",
+      "text": "Every gender has a colour that sticks."
+    },
+    {
+      "demo": "packs",
+      "title": "Grab a word pack",
+      "text": "Add a ready-made A1 list in one tap."
+    },
+    {
+      "demo": "backup",
+      "title": "Never lose progress",
+      "text": "Backed up on your phone, even through a reinstall."
+    }
+  ],
+  "install": [
+    "Download the APK on your phone.",
+    "Open it. Allow installing if Android asks.",
+    "Done. Updates install over it, your words stay."
+  ],
+  "privacy": [
+    "Your words stay on your phone. Wortschatz has no server of its own, no ads and no tracking.",
+    "A copy of your words is kept in Documents/Wortschatz, with one copy per day for the last week, so it survives reinstalling. To remove everything, uninstall the app and delete that folder.",
+    "Suggested meanings are translated on your phone. They're optional, and when they're on, Google's ML Kit may send anonymous usage statistics to Google.",
+    "Starter packs and the check for a new version come from public GitHub repositories. Nothing about you is sent with the request."
+  ],
+  "faq": [
+    {
+      "q": "Is it free?",
+      "a": "Yes. No ads, no subscriptions, no in-app purchases."
+    },
+    {
+      "q": "Is there an iPhone version?",
+      "a": "No, Android only for now."
+    },
+    {
+      "q": "Why isn't it on the Play Store?",
+      "a": "It's a personal project, shared as an APK. Each release lists its checksum so you can check the file wasn't changed."
+    },
+    {
+      "q": "Does it work offline?",
+      "a": "Yes. Only the starter-pack list and the one-time translation model download need the internet."
+    },
+    {
+      "q": "How do I check my download?",
+      "a": "Tap Copy SHA-256 under the download button, then compare it with your downloaded file's SHA-256 (a file-hash app on Android, or sha256sum on a computer). If they match, the file is exactly the one released here."
+    }
+  ],
+  "links": [
+    {
+      "label": "Word packs",
+      "url": "https://github.com/Ankush610/Wortschartz-Marketplace"
+    }
+  ]
+}

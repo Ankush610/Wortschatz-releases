@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wortschatz</title>
+<meta name="description" content="A free German vocabulary trainer for Android. No ads, no account, works offline.">
+<meta name="theme-color" content="#FFD23F">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+<!-- Link preview for WhatsApp, Telegram, X... Crawlers don't run JS, so this
+     is plain HTML, and og:image must be a full https:// URL. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wortschatz: German words that stick">
+<meta property="og:description" content="A free German vocabulary trainer for Android. No ads, no account, works offline.">
+<meta property="og:image" content="https://wortschatz-app.pages.dev/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/demos.css">
+<script src="js/details.js" defer></script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<div class="frame">
+<header>
+  <a class="logo" href="#">Wortschatz</a>
+  <nav>
+    <a href="#download">Download</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <h1 data-k="tagline"></h1>
+    <p class="sub" data-k="intro"></p>
+    <div class="pills" id="highlights"></div>
+
+    <div class="dl" id="download">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="dl-body">
+        <a class="btn" id="btn" href="#">
+          <span>Download APK</span>
+          <small id="btn-meta"></small>
+        </a>
+        <details class="meta sub">
+          <summary>What's new</summary>
+          <div id="whatsNew"></div>
+        </details>
+        <p class="meta sub"><span data-k="minAndroid"></span> · <span id="released"></span></p>
+        <div class="verify">
+          <div>
+            <strong>Check it's the real app</strong>
+            <p class="sub">Copy its SHA-256 and compare it with your downloaded file's.</p>
+          </div>
+          <button class="copy" id="copy" type="button">Copy SHA-256</button>
+        </div>
+        <code class="fallback" id="sha" hidden></code>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>What you can do</h2>
+    <div class="grid" id="features"></div>
+  </section>
+
+  <section>
+    <h2>Install in 3 steps</h2>
+    <ol class="steps" id="install"></ol>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <div id="faqs" class="group"></div>
+    <details id="privacy" class="fold group" style="margin-top: 16px">
+      <summary>Privacy</summary>
+      <ul id="privacy-list"></ul>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="links" id="links"></div>
+  <p class="legal sub">Wortschatz™ © 2026 Ankush Sonawane. All rights reserved.</p>
+</footer>
+</div>
+
+<!-- Demo templates. data.json picks one per feature with its "demo" key. -->
+<template id="demo-add">
+  <div aria-hidden="true" class="demo d-add">
+    <div class="box field"><span class="typed">die Zeitung - newspaper</span></div>
+    <div class="rows s1"><span class="chip die">die</span> <b>Zeitung</b> <span class="muted">noun</span></div>
+    <div class="rows s2"><span class="muted">plural</span> <b>Zeitungen</b></div>
+    <div class="saved s3">Saved ✓</div>
+  </div>
+</template>
+
+<template id="demo-games">
+  <div aria-hidden="true" class="demo d-games">
+    <div class="tile" style="background: var(--amber)">Flash­cards</div>
+    <div class="tile" style="background: var(--red)">Multiple Choice</div>
+    <div class="tile" style="background: var(--blue)">Matching</div>
+    <div class="tile" style="background: var(--green)">Gender Sprint</div>
+    <div class="tile" style="background: var(--orange)">Listen &amp; Match</div>
+    <div class="tile" style="background: var(--lavender)">Type It</div>
+  </div>
+</template>
+
+<template id="demo-daily">
+  <div aria-hidden="true" class="demo d-daily">
+    <div class="box card">
+      <span class="face front"><span class="chip die">die</span> Zeitung</span>
+      <span class="face back">newspaper</span>
+    </div>
+    <div class="rate s2">
+      <span style="background: var(--red)">Again</span>
+      <span style="background: var(--orange)">Hard</span>
+      <span class="good" style="background: var(--green)">Good</span>
+      <span style="background: var(--blue)">Easy</span>
+    </div>
+  </div>
+</template>
+
+<template id="demo-sprint">
+  <div aria-hidden="true" class="demo d-sprint">
+    <div class="box word"><b class="w1">Hund</b><b class="w2">Katze</b><b class="w3">Haus</b></div>
+    <div class="btns"><span class="b1">der</span><span class="b2">die</span><span class="b3">das</span></div>
+  </div>
+</template>
+
+<template id="demo-packs">
+  <div aria-hidden="true" class="demo d-packs">
+    <div class="count swap"><span class="before">0 words</span><span class="after">689 words</span></div>
+    <div class="pack">
+      <span class="swap"><span class="before">+ A1 Wordlist</span><span class="after">✓ A1 Wordlist</span></span>
+      <span class="muted" style="color: var(--ink)">689 words</span>
+    </div>
+    <div class="muted">Marketplace</div>
+  </div>
+</template>
+
+<template id="demo-backup">
+  <div aria-hidden="true" class="demo d-backup">
+    <div class="end"><div class="phone"></div>Your phone</div>
+    <div class="file">JSON</div>
+    <div class="end"><div class="folder"></div>Documents</div>
+    <span class="chip das tick s3">Backed up ✓</span>
+  </div>
+</template>
+
+<!-- The owl: the three scenes take turns, the strip names them. -->
+<template id="demo-owl">
+  <div class="cycle">
+    <div aria-hidden="true" class="demo d-pal">
+      <div class="owl">
+        <img class="p1" src="img/owl/sip.webp" alt="">
+        <img class="p2" src="img/owl/typing.webp" alt="">
+        <img class="p3" src="img/owl/panic.webp" alt="">
+        <img class="p4" src="img/owl/sleep.webp" alt="">
+      </div>
+      <div class="side">
+        <div class="swap clock">
+          <b class="p1" style="background: var(--amber)">08:00</b>
+          <b class="p2" style="background: var(--orange)">13:00</b>
+          <b class="p3" style="background: var(--lavender)">21:00</b>
+          <b class="p4" style="background: var(--blue)">22:30</b>
+        </div>
+        <div class="box">
+          <div class="row">
+            <b>Daily</b>
+            <span class="swap muted"><span class="p1">0 / 20</span><span class="p23">10 / 20</span><span class="p4">20 / 20</span></span>
+          </div>
+          <div class="bar"><i></i></div>
+        </div>
+        <div class="swap">
+          <span class="chip p1" style="background: var(--card)">Not started</span>
+          <span class="chip p23" style="background: var(--amber)">Half done</span>
+          <span class="chip p4" style="background: var(--green)">Done ✓</span>
+        </div>
+      </div>
+    </div>
+    <div aria-hidden="true" class="demo d-notify">
+      <div class="swap now"><span class="n1">18:00</span><span class="n2">20:00</span><span class="n3">22:00</span></div>
+      <div class="swap">
+        <div class="box note n1">
+          <p><b>Last call!</b>Your Daily is still waiting for you.</p>
+          <img src="img/owl/remind-grumpy.webp" alt="">
+        </div>
+        <div class="box note n2">
+          <p><b>Last chance!</b>4 hours left for today’s Daily.</p>
+          <img src="img/owl/remind-panic.webp" alt="">
+        </div>
+        <div class="box note n3">
+          <p><b>Seriously!!!</b>Finish Daily before midnight, or the streak breaks.</p>
+          <img src="img/owl/remind-angry.webp" alt="">
+        </div>
+      </div>
+    </div>
+    <div aria-hidden="true" class="demo d-icon">
+      <div class="app">
+        <div class="ico">
+          <img class="f" style="--k: 0" src="img/owl/icon-happy.webp" alt="">
+          <img class="f" style="--k: 1" src="img/owl/icon-shocked.webp" alt="">
+          <img class="f" style="--k: 2" src="img/owl/icon-sweaty.webp" alt="">
+          <img class="f" style="--k: 3" src="img/owl/icon-worried.webp" alt="">
+          <img class="f" style="--k: 4" src="img/owl/icon-dizzy.webp" alt="">
+          <img class="f" style="--k: 5" src="img/owl/icon-furious.webp" alt="">
+          <img class="f" style="--k: 6" src="img/owl/icon-angry.webp" alt="">
+          <img class="f end" style="--k: 7" src="img/owl/icon-love.webp" alt="">
+        </div>
+        Wortschatz
+      </div>
+      <div class="side">
+        <div class="swap clock">
+          <b class="f" style="--k: 0; background: var(--amber)">07:00</b>
+          <b class="f" style="--k: 1; background: var(--amber)">11:00</b>
+          <b class="f" style="--k: 2; background: var(--orange)">13:00</b>
+          <b class="f" style="--k: 3; background: var(--orange)">16:00</b>
+          <b class="f" style="--k: 4; background: var(--lavender)">19:00</b>
+          <b class="f" style="--k: 5; background: var(--lavender)">21:00</b>
+          <b class="f" style="--k: 6; background: var(--blue)">23:00</b>
+          <b class="f end" style="--k: 7; background: var(--blue)">23:20</b>
+        </div>
+        <div class="swap">
+          <span class="chip owed" style="background: var(--card)">Daily not done</span>
+          <span class="chip f end" style="--k: 7; background: var(--green)">Done ✓</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div aria-hidden="true" class="scenes"><span><i></i>Daily card</span><span><i></i>Reminders</span><span><i></i>App icon</span></div>
+</template>
+
+</body>
+</html>
