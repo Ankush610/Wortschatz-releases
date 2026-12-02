@@ -17,7 +17,7 @@
       "label": "Android phones",
       "file": "Wortschatz.apk",
       "size": "55 MB",
-      "sha256": "478dabfb9a41d3d99e7456f451283c2589a79b28f47ef25487997df6e0e3c4ac"
+      "sha256": "5372b2f319717bb78b9cb71c5c0b3a67540da3e2719f530861421f64dd58c536"
     }
   ],
   "whatsNew": [
@@ -27,7 +27,9 @@
         "The workout bear is a little smaller, the same size as the other bears.",
         "Type counts on Words and Free practice now count only the words you study.",
         "The waving and cheering bears blink and laugh cleanly, with no glitchy eyes.",
-        "A cleaner Words card on Progress, and a calm lavender start screen in dark mode."
+        "A cleaner Words card on Progress, and a calm lavender start screen in dark mode.",
+        "A fuller tour that walks through each tab, and always rings the right words.",
+        "In Daily, Again says Tricky on a word that's about to rest for 14 days."
       ]
     },
     {
