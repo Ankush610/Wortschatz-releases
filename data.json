@@ -9,7 +9,7 @@
     "Works offline"
   ],
   "releaseRepo": "Ankush610/Wortschatz-releases",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "released": "2026-12-02",
   "minAndroid": "Android 10 or newer",
   "apks": [
@@ -17,10 +17,16 @@
       "label": "Android phones",
       "file": "Wortschatz.apk",
       "size": "55 MB",
-      "sha256": "31f03642a52e0a480d65d01b49245fe3518fdc9a5d41c4873f4d2c125e7598bb"
+      "sha256": "eb0be495a34a8cebf0475a47016440dc5387f1dbcb675effc930fecdb2b71435"
     }
   ],
   "whatsNew": [
+    {
+      "version": "2.1.1",
+      "items": [
+        "The bear is the same size in every pose, and every one fits its spot."
+      ]
+    },
     {
       "version": "2.1.0",
       "items": [
